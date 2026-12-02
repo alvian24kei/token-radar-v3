@@ -21,18 +21,18 @@ export function checkBoard(board: BoardRow[], snapshot: Snapshot): string | null
   const ranks = board.map((r) => r.rank).sort((a, b) => a - b);
   for (let i = 0; i < ranks.length; i++) if (ranks[i] !== i + 1) return `rank ${i + 1} is ${ranks[i]}`;
   for (let i = 1; i < board.length; i++) {
-    if (board[i]!.impliedUsd > board[i - 1]!.impliedUsd) return `row ${i + 1} outranks row ${i} on implied value`;
+    if (board[i]!.implied_value_usd > board[i - 1]!.implied_value_usd) return `row ${i + 1} outranks row ${i} on implied value`;
   }
-  if (board.length >= 2 && board[0]!.impliedUsd === board[board.length - 1]!.impliedUsd) {
-    return `all ${board.length} rows share the same implied value $${board[0]!.impliedUsd}: a board that ranks nothing by value is not a ranking`;
+  if (board.length >= 2 && board[0]!.implied_value_usd === board[board.length - 1]!.implied_value_usd) {
+    return `all ${board.length} rows share the same implied value $${board[0]!.implied_value_usd}: a board that ranks nothing by value is not a ranking`;
   }
   for (const r of board) {
-    if (!Number.isSafeInteger(r.impliedUsd) || r.impliedUsd <= 0 || r.impliedUsd > 100_000_000_000_000) {
-      return `${r.slug} has implied value ${r.impliedUsd}`;
+    if (!Number.isSafeInteger(r.implied_value_usd) || r.implied_value_usd <= 0 || r.implied_value_usd > 100_000_000_000_000) {
+      return `${r.slug} has implied value ${r.implied_value_usd}`;
     }
     if (typeof r.name !== 'string' || r.name.length === 0) return `${r.slug} has no name`;
-    if (r.farmSteps.length < 3 || r.farmSteps.length > 12) return `${r.slug} has ${r.farmSteps.length} farm steps`;
-    for (const s of r.farmSteps) {
+    if (r.farm_steps.length < 3 || r.farm_steps.length > 12) return `${r.slug} has ${r.farm_steps.length} farm steps`;
+    for (const s of r.farm_steps) {
       if (s.trim().length < 20 || s.trim().length > 600) return `${r.slug} has a farm step of ${s.trim().length} characters`;
     }
   }

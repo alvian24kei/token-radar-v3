@@ -35,14 +35,14 @@ export interface BoardRow {
   symbol: string | null;
   tokenStatus: 'pre-token';
   ageDays: number | null;
-  impliedUsd: number;
+  implied_value_usd: number;
   pricing: {
     fittedUsd: number;
     growthPct: number;
     launchOdds: number;
     ageDays: number | null;
   };
-  farmSteps: string[];
+  farm_steps: string[];
   verdict: {
     capitalUsd: number;
     setupGasUsd: number;
@@ -237,14 +237,14 @@ export function buildBoard(snapshot: Snapshot, model: FittedRadar): BoardRow[] {
       symbol: s.p.symbol,
       tokenStatus: 'pre-token',
       ageDays: s.ageDays,
-      impliedUsd: s.impliedUsd,
+      implied_value_usd: s.impliedUsd,
       pricing: {
         fittedUsd: Math.round(s.fittedUsd),
         growthPct: s.growthUsed,
         launchOdds: Math.round(s.odds * 10000) / 10000,
         ageDays: s.ageDays,
       },
-      farmSteps: plan.steps,
+      farm_steps: plan.steps,
       verdict: plan.verdict,
     };
   });
