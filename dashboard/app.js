@@ -95,8 +95,8 @@
     $('stats').innerHTML =
       '<div class="stat"><b>' + rows.length + '</b><span>pre-token protocols ranked</span></div>' +
       '<div class="stat"><b>' + DATA.counts.watchlist + '</b><span>on the watchlist (the floor)</span></div>' +
-      '<div class="stat"><b>' + money(top.impliedUsd) + '</b><span>top implied value · ' + esc(top.name) + '</span></div>' +
-      '<div class="stat"><b>' + money(mid.impliedUsd) + '</b><span>median implied value · ' + esc(mid.name) + '</span></div>';
+      '<div class="stat"><b>' + money(top.implied_value_usd) + '</b><span>top implied value · ' + esc(top.name) + '</span></div>' +
+      '<div class="stat"><b>' + money(mid.implied_value_usd) + '</b><span>median implied value · ' + esc(mid.name) + '</span></div>';
   }
 
   function renderModelCard() {
@@ -144,7 +144,7 @@
         '<td class="num">' + pct(r.change7d) + '</td>' +
         '<td class="num">' + ageText(r.ageDays) + '</td>' +
         '<td class="num">' + Math.round(r.pricing.launchOdds * 100) + '%</td>' +
-        '<td class="num"><b>' + money(r.impliedUsd) + '</b></td>' +
+        '<td class="num"><b>' + money(r.implied_value_usd) + '</b></td>' +
         '</tr>';
     }).join('');
     var tbody = $('rows');
@@ -179,7 +179,7 @@
       '<h2>#' + row.rank + ' · ' + esc(row.name) + '</h2>' +
       '<p class="sub">' + esc(row.slug) + ' · ' + esc(row.category || 'no category') + ' · ' + esc(row.chains.join(', ') || 'no chain listed') + (isWatchlisted(row) ? ' · <span class="pill">Watchlist</span>' : '') + '</p>' +
       '<div class="kv">' +
-      '<div><b>' + money(row.impliedUsd) + '</b><span>implied value</span></div>' +
+      '<div><b>' + money(row.implied_value_usd) + '</b><span>implied value</span></div>' +
       '<div><b>' + money(row.pricing.fittedUsd) + '</b><span>fitted value before odds</span></div>' +
       '<div><b>' + Math.round(row.pricing.launchOdds * 100) + '%</b><span>launch odds</span></div>' +
       '<div><b>' + shortMoney(row.tvlUsd) + '</b><span>TVL · ' + ageText(row.ageDays) + ' old</span></div>' +
@@ -190,7 +190,7 @@
       '<input id="growth" type="range" min="' + (-model.value.cap) + '" max="' + model.value.cap + '" step="1" value="' + Math.round(row.pricing.growthPct) + '">' +
       '<output id="growth-out"></output></div>' +
       '<h3>Farm plan</h3>' +
-      '<ol class="steps">' + row.farmSteps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<ol class="steps">' + row.farm_steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       '<h3>Verdict</h3>' +
       '<p>' + money(v.capitalUsd) + ' of capital, ' + money(v.setupGasUsd) + ' of gas to set up, ' + money(v.weeklyGasUsd) + ' of gas a week, ' + v.minutesPerWeek + ' minutes a week for ' + v.holdDays + ' days — about $' + v.impliedPerDollar.toLocaleString('en-US') + ' of implied value per $1 of capital.</p>' +
       '</div>';
@@ -200,7 +200,7 @@
     var update = function () {
       var g = Number(slider.value);
       var rep = reprice(row, g);
-      out.textContent = 'Growth ' + (g > 0 ? '+' : '') + g + '% → fitted ' + money(rep.fitted) + ', implied ' + money(rep.implied) + ' (was ' + money(row.impliedUsd) + ' at ' + pct(row.pricing.growthPct) + ').';
+      out.textContent = 'Growth ' + (g > 0 ? '+' : '') + g + '% → fitted ' + money(rep.fitted) + ', implied ' + money(rep.implied) + ' (was ' + money(row.implied_value_usd) + ' at ' + pct(row.pricing.growthPct) + ').';
     };
     slider.addEventListener('input', update);
     update();
