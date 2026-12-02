@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocols are worth farming</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Token Radar · a launch radar fitted from the snapshot's own record</p>
+    <h1>Which pre-token protocols are worth farming?</h1>
+    <p class="lede">Every protocol on this board records no token yet. Each row is priced by a model fitted on the live-token protocols in the same snapshot — a robust fit, chosen over seven rivals on held-out tests — and each farm plan ends in a costed verdict.</p>
+    <p class="meta" id="meta"></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stats" id="stats" aria-label="Board at a glance"></section>
+  <section class="modelcard" id="modelcard" aria-label="How the board is priced"></section>
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" data-view="board" role="tab">Pre-token board</button>
+    <button type="button" data-view="live" role="tab">Live-token set-aside</button>
+    <button type="button" data-view="model" role="tab">Model &amp; checks</button>
+  </div>
+
+  <section id="view-board">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search a name or slug" aria-label="Search by name or slug">
+      <select id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+      <select id="chain" aria-label="Filter by chain"><option value="">All chains</option></select>
+      <label class="check"><input id="watchonly" type="checkbox"> Watchlist only</label>
+      <select id="sort" aria-label="Sort the board">
+        <option value="implied">Highest implied value</option>
+        <option value="tvl">Highest TVL</option>
+        <option value="odds">Highest launch odds</option>
+        <option value="age">Oldest first</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <p class="count" id="count"></p>
+    <table class="board">
+      <thead>
+        <tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Launch odds</th><th class="num">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Open a row for its model breakdown and farm plan.</p>
+    <section class="integrity" id="integrity" aria-label="What was counted and what was left out"></section>
+  </section>
+
+  <section id="view-detail" hidden></section>
+  <section id="view-live" hidden></section>
+  <section id="view-model" hidden></section>
+</main>
+<footer class="wrap">
+  <p id="method"></p>
+  <p class="fine">A protocol is listed here when its record carries no token — no market cap, no CoinGecko id, no symbol. “Implied value” is the model's fitted launch value, not a promise: on protocols the model had not seen, the fitted value is typically off by a factor of about three, and the launch odds add a second layer of uncertainty. Farm with money you can afford to leave in the position.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
